@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 from pathlib import Path
+from urllib.request import urlretrieve
 
 from argostranslate import package, translate
 
 
 ROOT = Path(__file__).resolve().parents[1]
 MODEL_PATH = ROOT / "models" / "translate-en_zt-1_9.argosmodel"
+MODEL_URL = "https://argos-net.com/v1/translate-en_zt-1_9.argosmodel"
 
 
 def model_ready():
@@ -21,7 +23,9 @@ def model_ready():
 
 
 if not MODEL_PATH.exists():
-    raise SystemExit(f"Missing Argos model: {MODEL_PATH}")
+    MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
+    print(f"Downloading Argos model from {MODEL_URL}")
+    urlretrieve(MODEL_URL, MODEL_PATH)
 
 if model_ready():
     print("Argos en->zt model already installed")
