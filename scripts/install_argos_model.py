@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 from pathlib import Path
-from urllib.request import urlretrieve
+from urllib.request import Request, urlopen
 
 from argostranslate import package, translate
 
@@ -25,7 +25,15 @@ def model_ready():
 if not MODEL_PATH.exists():
     MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
     print(f"Downloading Argos model from {MODEL_URL}")
-    urlretrieve(MODEL_URL, MODEL_PATH)
+    request = Request(
+        MODEL_URL,
+        headers={
+            "User-Agent": "Mozilla/5.0 pptx-translator-render-build/1.0",
+            "Accept": "application/octet-stream,*/*",
+        },
+    )
+    with urlopen(request, timeout=180) as response:
+        MODEL_PATH.write_bytes(response.read())
 
 if model_ready():
     print("Argos en->zt model already installed")
