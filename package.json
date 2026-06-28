@@ -1,0 +1,13 @@
+{
+  "name": "pptx-offline-translator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:render": "python3 -m pip install --user -r requirements.txt && python3 scripts/install_argos_model.py",
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

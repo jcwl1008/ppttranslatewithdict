@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PowerPoint Offline Translator</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <p class="section-label">Samsung trainer workflow</p>
+          <h1>Translate English PowerPoint decks to Traditional Chinese offline.</h1>
+          <p class="lede">
+            Pick a `.pptx` file. The app uses the free Argos Translate offline engine to translate slide text,
+            then writes a new PowerPoint while preserving the original layout, images, theme,
+            shapes, positions, and animations.
+          </p>
+        </div>
+        <div class="status-card" id="engineStatus">
+          <span class="status-dot"></span>
+          <strong>Checking offline engine...</strong>
+          <p>Looking for Argos Translate English to Traditional Chinese.</p>
+        </div>
+      </section>
+
+      <section class="workspace-card">
+        <form id="translateForm">
+          <label class="drop-zone" id="dropZone">
+            <input id="pptxFile" name="file" type="file" accept=".pptx" />
+            <span class="drop-icon">PPTX</span>
+            <strong>Choose or drop a PowerPoint file</strong>
+            <small id="fileName">No file selected</small>
+          </label>
+
+          <div class="controls">
+            <div class="engine-pill">
+              <span>Engine</span>
+              <strong>Argos Translate · English to Traditional Chinese</strong>
+            </div>
+            <button id="submitButton" type="submit">Translate PowerPoint</button>
+          </div>
+        </form>
+
+        <div class="progress" id="progress" hidden>
+          <div class="bar"><span></span></div>
+          <p>Translating deck locally. Large decks can take several minutes.</p>
+        </div>
+
+        <div class="result" id="result" hidden></div>
+      </section>
+
+      <section class="dictionary-card">
+        <div class="dictionary-header">
+          <div>
+            <p class="section-label">Personal dictionary</p>
+            <h2>Control Samsung wording every time.</h2>
+            <p>Add terms that should stay in English, or force a specific Traditional Chinese translation.</p>
+          </div>
+          <button type="button" class="secondary-button" id="resetDictionary">Reset defaults</button>
+        </div>
+
+        <form class="dictionary-form" id="dictionaryForm">
+          <label>
+            English wording
+            <input id="termSource" placeholder="Circle to Search" />
+          </label>
+          <label>
+            Preferred output
+            <input id="termTarget" placeholder="一圈即搜" />
+          </label>
+          <label>
+            Rule
+            <select id="termMode">
+              <option value="replace">Always use preferred output</option>
+              <option value="preserve">Keep original English</option>
+            </select>
+          </label>
+          <button type="submit">Add term</button>
+        </form>
+
+        <div class="dictionary-list" id="dictionaryList"></div>
+      </section>
+
+      <section class="notes">
+        <article>
+          <h2>What is preserved</h2>
+          <p>Slide size, backgrounds, pictures, shapes, colors, fonts, charts, positions, transitions, and file structure stay in the original PowerPoint package.</p>
+        </article>
+        <article>
+          <h2>What can still need checking</h2>
+          <p>Chinese text can be longer than English. Review the output once for overflow, especially title boxes and dense training slides.</p>
+        </article>
+        <article>
+          <h2>Dictionary behavior</h2>
+          <p>Your personal dictionary is saved in this browser and sent with each upload. It is not stored on Render unless you add a database later.</p>
+        </article>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
